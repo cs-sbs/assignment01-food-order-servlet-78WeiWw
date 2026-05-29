@@ -1,26 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Food Order System</title>
+    <title>外卖平台 - 首页</title>
 </head>
 <body>
-    <h1>Welcome to Food Order System</h1>
+<h1>欢迎来外卖平台</h1>
 
-    <h2>Menu Query</h2>
-    <p><a href="/menu">View All Menu</a></p>
-    <p><a href="/menu?name=Fried">Search for "Fried"</a></p>
+<h2>Create Food Order</h2>
 
-    <h2>Create Food Order</h2>
-    <form action="/order" method="post">
-        Customer Name: <input type="text" name="customer"><br>
-        Food Name: <input type="text" name="food"><br>
-        Quantity: <input type="number" name="quantity"><br>
-        <input type="submit" value="Place Order">
-    </form>
+<form action="/order" method="post">
+    Customer Name: <input type="text" name="customer"><br>
+    Food Name: <input type="text" name="food"><br>
+    Quantity: <input type="number" name="quantity"><br>
+    <input type="submit" value="Place Order">
+</form>
 
-    <h2>View Order Detail</h2>
-    <p>After creating an order, click below to view details (Assuming ID is 1001):</p>
-    <p><a href="/order/1001">Order #1001 (Click to view details)</a></p>
 </body>
 </html>

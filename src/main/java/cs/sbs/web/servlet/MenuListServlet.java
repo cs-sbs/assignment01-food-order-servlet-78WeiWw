@@ -1,38 +1,50 @@
 package cs.sbs.web.servlet;
 
 import cs.sbs.web.model.MenuItem;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MenuListServlet extends HttpServlet {
-    // 模拟数据库数据
-    private static final List<MenuItem> menuDB = new ArrayList<>();
+
+    private static final List<MenuItem> menu = new ArrayList<>();
 
     static {
-        menuDB.add(new MenuItem("Fried Rice", 8.0));
-        menuDB.add(new MenuItem("Fried Noodles", 9.0));
-        menuDB.add(new MenuItem("Burger", 10.0));
+        menu.add(new MenuItem("Fried Rice", 8));
+        menu.add(new MenuItem("Fried Noodles", 9));
+        menu.add(new MenuItem("Burger", 10));
     }
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         resp.setContentType("text/plain; charset=UTF-8");
+
+        String nameFilter = req.getParameter("name");
+
+        List<MenuItem> result = new ArrayList<>();
+        if (nameFilter != null && !nameFilter.isEmpty()) {
+            for (MenuItem item : menu) {
+                if (item.getName().toLowerCase().contains(nameFilter.toLowerCase())) {
+                    result.add(item);
+                }
+            }
+        } else {
+            result.addAll(menu);
+        }
+
         PrintWriter out = resp.getWriter();
-        out.println("Menu List:");
-
-        // 获取查询参数 (Query Parameter)
-        String searchName = req.getParameter("name");
-
-        for (MenuItem item : menuDB) {
-            // 如果没有搜索词，或者菜名包含搜索词，则显示
-            if (searchName == null || item.getName().contains(searchName)) {
-                out.printf("1. %s - $%.0f%n", item.getName(), item.getPrice());
+        if (result.isEmpty()) {
+            out.println("No menu items found");
+        } else {
+            out.println("Menu List:");
+            out.println();
+            for (int i = 0; i < result.size(); i++) {
+                MenuItem item = result.get(i);
+                out.println((i + 1) + ". " + item.getName() + " - $" + item.getPrice());
             }
         }
     }

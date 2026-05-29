@@ -1,14 +1,20 @@
 package cs.sbs.web.model;
 
 public class MenuItem {
-    private String name;
-    private double price;
 
-    public MenuItem(String name, double price) {
+    private String name;
+    private int price;
+
+    public MenuItem(String name, int price) {
         this.name = name;
         this.price = price;
     }
-    // Getter 和 Setter
-    public String getName() { return name; }
-    public double getPrice() { return price; }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPrice() {
+        return price;
+    }
 }
